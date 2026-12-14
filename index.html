@@ -832,10 +832,10 @@ function renderCat(items){
   if(!rows.length){ box.innerHTML = ''; return; }
   const T = rows.reduce((a,r) => ({n: a.n + r.n, eur: a.eur + r.eur, fuel: a.fuel + r.fuel, km: a.km + r.km}), {n:0, eur:0, fuel:0, km:0});
   const det = r => `${r.n} ${r.n === 1 ? 'gara' : 'gare'} · ${r.km.toLocaleString('it-IT')} km · benzina ${eur(r.fuel)}`;
-  const fedOf = k => k === 'Campionato AICS' ? 'Calcio a 5 e 7 AICS' : /es league/i.test(k) ? 'ES League' : /^senza gara/i.test(k) ? 'Altro' : 'FIGC';
+  const fedOf = k => k === 'Campionato AICS' ? 'Calcio a 5 e 7 AICS' : /es league/i.test(k) ? 'ES League' : /^senza gara/i.test(k) ? 'Altro' : (/^msp\b/i.test(k) || /^amichevol/i.test(k) || k === 'Senza categoria') ? 'MSP' : 'FIGC';
   const F = new Map();
   rows.forEach(r => { const f = fedOf(r.k), o = F.get(f) || {k: f, n:0, eur:0, fuel:0, km:0}; o.n += r.n; o.eur += r.eur; o.fuel += r.fuel; o.km += r.km; F.set(f, o); });
-  const feds = ['Calcio a 5 e 7 AICS', 'FIGC', 'ES League', 'Altro'].filter(f => F.has(f)).map(f => F.get(f));
+  const feds = ['Calcio a 5 e 7 AICS', 'FIGC', 'MSP', 'ES League', 'Altro'].filter(f => F.has(f)).map(f => F.get(f));
   /* le gare di ogni federazione (una riga per gara; i rimborsi senza gara a parte) */
   const FG = new Map();
   items.filter(s => s.tipo === 'rimborso' || s.tipo === 'carburante').forEach(s => {
