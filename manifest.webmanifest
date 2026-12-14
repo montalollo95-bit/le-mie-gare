@@ -1,0 +1,14 @@
+{
+  "name": "Le mie gare",
+  "short_name": "Le mie gare",
+  "lang": "it",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#164F35",
+  "theme_color": "#164F35",
+  "icons": [
+    {"src": "icona-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icona-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
